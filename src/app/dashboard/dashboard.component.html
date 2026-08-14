@@ -1,0 +1,135 @@
+<div class="dashboard-page">
+
+  <nav class="dashboard-topbar d-flex align-items-center justify-content-between px-3">
+    <div class="d-flex align-items-center">
+      <a routerLink="/home" class="text-white me-3" aria-label="Voltar para Home">
+        <i class="bi bi-arrow-left fs-4"></i>
+      </a>
+      <h1 class="h5 text-white mb-0">Dashboard FORD</h1>
+    </div>
+    <img src="assets/img/ford.png" alt="Logotipo Ford" class="dashboard-logo">
+  </nav>
+
+  <div class="container-fluid py-4">
+
+    <div class="alert alert-warning" role="alert" *ngIf="erro">{{ erro }}</div>
+    <div class="alert alert-info py-2 small" role="alert" *ngIf="modoMock">
+      <i class="bi bi-info-circle me-1"></i>
+      Modo de demonstração: os dados abaixo são fictícios (sem back-end real).
+    </div>
+
+    <!-- Passo 8 (campo de busca) + Passo 9 (3 cartões) -->
+    <div class="row g-3 mb-4">
+
+      <div class="col-6 col-lg-3">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <label for="buscaVeiculo" class="form-label text-muted small text-uppercase mb-1">Veículo</label>
+            <input
+              id="buscaVeiculo"
+              type="text"
+              class="form-control"
+              [placeholder]="carregandoVeiculos ? 'Carregando...' : 'Buscar por modelo...'"
+              [formControl]="buscaVeiculoControl"
+              list="listaModelos"
+              autocomplete="off">
+            <datalist id="listaModelos">
+              <option *ngFor="let v of veiculos" [value]="v.vehicle"></option>
+            </datalist>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <span class="text-muted small text-uppercase">Total de Vendas</span>
+            <p class="fs-4 fw-semibold mb-0">{{ veiculoSelecionado?.volumetotal ?? '—' }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <span class="text-muted small text-uppercase">Conectados</span>
+            <p class="fs-4 fw-semibold mb-0">{{ veiculoSelecionado?.connected ?? '—' }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <span class="text-muted small text-uppercase">Update Software</span>
+            <p class="fs-4 fw-semibold mb-0">{{ veiculoSelecionado?.softwareUpdates ?? '—' }}</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Passo 10: imagem do veículo correspondente ao modelo selecionado -->
+    <div class="text-center mb-4">
+      <img
+        [src]="imagemVeiculoSelecionado"
+        [alt]="veiculoSelecionado?.vehicle ?? 'Veículo Ford'"
+        class="imagem-veiculo">
+      <p class="text-muted mt-2 mb-0" *ngIf="veiculoSelecionado">{{ veiculoSelecionado.vehicle }}</p>
+    </div>
+
+    <!-- Passo 11: tabela com busca por código do veículo -->
+    <div class="card shadow-sm">
+      <div class="card-body">
+
+        <div class="mb-3" style="max-width: 320px;">
+          <label for="buscaCodigo" class="form-label small text-muted text-uppercase mb-1">Código - Vin</label>
+          <input
+            id="buscaCodigo"
+            type="text"
+            class="form-control"
+            placeholder="Ex.: 2FRHDUYS2Y63NHD22454"
+            [formControl]="buscaCodigoControl"
+            autocomplete="off">
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Código - Vin</th>
+                <th scope="col">Odômetro</th>
+                <th scope="col">Nível de Combustível</th>
+                <th scope="col">Status</th>
+                <th scope="col">Lat.</th>
+                <th scope="col">Long.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let dado of dadosVeiculosFiltrados">
+                <td>{{ dado.vin }}</td>
+                <td>{{ dado.odometro }} km</td>
+                <td>{{ dado.nivelCombustivel }} %</td>
+                <td>
+                  <span class="badge" [ngClass]="dado.status === 'on' ? 'text-bg-success' : 'text-bg-secondary'">
+                    {{ dado.status }}
+                  </span>
+                </td>
+                <td>{{ dado.lat }}</td>
+                <td>{{ dado.long }}</td>
+              </tr>
+              <tr *ngIf="carregandoDados">
+                <td colspan="6" class="text-center text-muted py-4">Carregando dados...</td>
+              </tr>
+              <tr *ngIf="!carregandoDados && dadosVeiculosFiltrados.length === 0">
+                <td colspan="6" class="text-center text-muted py-4">Nenhum resultado encontrado.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

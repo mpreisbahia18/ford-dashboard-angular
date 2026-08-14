@@ -1,0 +1,9 @@
+/* Estilos globais da aplicação */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}

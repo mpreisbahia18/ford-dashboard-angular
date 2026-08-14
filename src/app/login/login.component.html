@@ -1,0 +1,91 @@
+<div class="login-page">
+  <div class="row g-0 min-vh-100">
+
+    <!-- Passo 6 (Ação 2) segue em outra tela; aqui usamos a imagem do
+         veículo apenas como ilustração lateral da tela de login,
+         conforme o protótipo (Figura 1). -->
+    <div class="col-md-6 login-imagem d-none d-md-block"
+         style="background-image: url('assets/img/ranger.png');">
+    </div>
+
+    <div class="col-12 col-md-6 d-flex align-items-center justify-content-center">
+      <div class="login-card p-4 p-md-5">
+
+        <div class="text-center mb-4">
+          <img src="assets/img/ford.png" alt="Logotipo Ford" class="login-logo mb-3">
+          <h1 class="h4 fw-semibold text-secondary">Boas-vindas</h1>
+        </div>
+
+        <div class="alert alert-info py-2 small text-center" *ngIf="modoMock">
+          <i class="bi bi-info-circle me-1"></i>
+          Modo de demonstração: dados fictícios (sem back-end real).
+        </div>
+
+        <!-- Passo 1: formulário para aquisição de nome (usuário) e senha -->
+        <form [formGroup]="formularioLogin" (ngSubmit)="entrar()" novalidate>
+
+          <div class="mb-3">
+            <label for="nome" class="form-label visually-hidden">Usuário</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white">
+                <i class="bi bi-person"></i>
+              </span>
+              <input
+                id="nome"
+                type="text"
+                class="form-control"
+                placeholder="Insira seu usuário"
+                formControlName="nome"
+                autocomplete="username">
+            </div>
+            <div class="form-text text-danger" *ngIf="nome?.invalid && nome?.touched">
+              Informe o usuário.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="senha" class="form-label visually-hidden">Senha</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white">
+                <i class="bi bi-lock"></i>
+              </span>
+              <input
+                id="senha"
+                [type]="exibirSenha ? 'text' : 'password'"
+                class="form-control"
+                placeholder="Insira sua senha"
+                formControlName="senha"
+                autocomplete="current-password">
+              <button
+                type="button"
+                class="input-group-text bg-white"
+                (click)="alternarExibicaoSenha()"
+                [attr.aria-label]="exibirSenha ? 'Ocultar senha' : 'Exibir senha'">
+                <i class="bi" [ngClass]="exibirSenha ? 'bi-eye-slash' : 'bi-eye'"></i>
+              </button>
+            </div>
+            <div class="form-text text-danger" *ngIf="senha?.invalid && senha?.touched">
+              Informe a senha.
+            </div>
+          </div>
+
+          <div class="alert alert-danger py-2" role="alert" *ngIf="mensagemErro">
+            {{ mensagemErro }}
+          </div>
+
+          <!-- Passo 2: botão para confirmação do login -->
+          <button
+            type="submit"
+            class="btn btn-secondary w-100 py-2"
+            [disabled]="carregando">
+            <span *ngIf="carregando" class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+            {{ carregando ? 'Entrando...' : 'Entrar' }}
+          </button>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</div>

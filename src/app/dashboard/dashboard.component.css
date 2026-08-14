@@ -1,0 +1,19 @@
+.dashboard-page {
+  min-height: 100vh;
+  background-color: #f4f5f7;
+}
+
+.dashboard-topbar {
+  height: 56px;
+  background-color: #10253f;
+}
+
+.dashboard-logo {
+  height: 26px;
+}
+
+.imagem-veiculo {
+  max-width: 420px;
+  width: 100%;
+  height: auto;
+}

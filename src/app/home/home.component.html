@@ -1,0 +1,56 @@
+<div class="home-page d-flex flex-column">
+
+  <!-- Topbar -->
+  <nav class="topbar d-flex align-items-center px-2">
+    <button
+      type="button"
+      class="btn btn-link text-white p-2"
+      (click)="alternarSidebar()"
+      aria-label="Abrir/fechar menu">
+      <i class="bi bi-list fs-3"></i>
+    </button>
+    <img src="assets/img/ford.png" alt="Logotipo Ford" class="topbar-logo ms-2">
+  </nav>
+
+  <div class="d-flex flex-grow-1">
+
+    <!-- Menu lateral -->
+    <aside class="sidebar" [class.aberta]="sidebarAberta">
+      <ul class="nav flex-column h-100">
+        <li class="nav-item" *ngFor="let item of itensMenu">
+          <a class="nav-link text-white d-flex align-items-center" [routerLink]="item.rota" routerLinkActive="ativo">
+            <i class="bi fs-5" [ngClass]="item.icone"></i>
+            <span class="ms-2 texto-item" *ngIf="sidebarAberta">{{ item.rotulo }}</span>
+          </a>
+        </li>
+
+        <!-- Passo 5: item de logout -->
+        <li class="nav-item mt-auto">
+          <button
+            type="button"
+            class="nav-link text-white d-flex align-items-center btn btn-link w-100 text-start border-0"
+            (click)="sair()">
+            <i class="bi bi-box-arrow-right fs-5"></i>
+            <span class="ms-2 texto-item" *ngIf="sidebarAberta">Sair</span>
+          </button>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- Passo 6: imagem de fundo -->
+    <main class="conteudo flex-grow-1" style="background-image: url('assets/img/mustang.png');">
+      <div class="overlay"></div>
+
+      <!-- Passo 4: cartão com informação de boas-vindas -->
+      <div class="card boas-vindas shadow-sm">
+        <div class="card-body">
+          <h6 class="text-uppercase text-muted mb-2">Sistema de Dados FORD</h6>
+          <p class="card-text fs-5 fw-medium mb-0">
+            Seja bem-vindo(a){{ usuario ? ', ' + usuario.nome : '' }}!
+          </p>
+        </div>
+      </div>
+    </main>
+
+  </div>
+</div>
